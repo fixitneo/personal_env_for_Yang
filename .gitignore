@@ -13,6 +13,7 @@ config/channels.json
 config/prompts.json
 config/file-tasks.json
 config/search.json
+config/image.json
 docker/searxng/settings.local.yml
 screenshot.png
 .DS_Store

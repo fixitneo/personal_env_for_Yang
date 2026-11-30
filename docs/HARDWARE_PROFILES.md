@@ -1,11 +1,11 @@
 # 하드웨어 프로필
 
-| 프로필 | 조건 | Ollama | Whisper |
-| --- | --- | --- | --- |
-| workstation | NVIDIA, VRAM 16GB, RAM 48GB, 여유 40GB | qwen2.5:32b, phi4, llama3.1:8b, nomic-embed-text | large-v3 cuda float16 |
-| balanced | RAM 32GB, 여유 22GB | qwen2.5:14b, qwen2.5-coder:7b, llama3.1:8b, nomic-embed-text | medium, GPU면 CUDA |
-| compact | RAM 16GB, 여유 14GB | llama3.1:8b, qwen2.5:7b, nomic-embed-text | small int8 |
-| light | RAM 8GB, 여유 5GB | llama3.2:3b, nomic-embed-text | base cpu int8 |
+| 프로필 | 조건 | Ollama | 비전 | Whisper |
+| --- | --- | --- | --- | --- |
+| workstation | NVIDIA, VRAM 16GB, RAM 48GB, 여유 48GB | qwen2.5:32b, phi4, llama3.1:8b, nomic-embed-text | qwen2.5vl:7b | large-v3 cuda float16 |
+| balanced | RAM 32GB, 여유 30GB | qwen2.5:14b, qwen2.5-coder:7b, llama3.1:8b, nomic-embed-text | qwen2.5vl:7b | medium, GPU면 CUDA |
+| compact | RAM 16GB, 여유 18GB | llama3.1:8b, qwen2.5:7b, nomic-embed-text | qwen2.5vl:3b | small int8 |
+| light | RAM 8GB, 여유 8GB | llama3.2:3b, nomic-embed-text | moondream | base cpu int8 |
 
 강제 지정:
 

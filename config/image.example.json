@@ -1,0 +1,21 @@
+{
+  "describe_order": ["ollama", "gemini", "openrouter"],
+  "generate_order": ["comfyui", "gemini"],
+  "ollama_vision_model": "",
+  "comfyui_url": "http://127.0.0.1:8188",
+  "workflow": "checkpoint",
+  "checkpoint": "",
+  "flux_unet": "flux1-schnell.safetensors",
+  "flux_clip_l": "clip_l.safetensors",
+  "flux_t5": "t5xxl_fp8_e4m3fn.safetensors",
+  "flux_vae": "ae.safetensors",
+  "steps": 4,
+  "cfg": 1.0,
+  "width": 1024,
+  "height": 1024,
+  "sampler": "euler",
+  "scheduler": "simple",
+  "negative_prompt": "",
+  "gemini_image_model": "gemini-2.5-flash-image",
+  "output_dir": "%USERPROFILE%\\PersonalEnv\\02_Vault\\images"
+}

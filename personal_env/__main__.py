@@ -36,6 +36,7 @@ def command_configure(profile: str) -> int:
     copy_if_missing(CONFIG / "channels.example.json", CONFIG / "channels.json")
     copy_if_missing(CONFIG / "prompts.example.json", CONFIG / "prompts.json")
     copy_if_missing(CONFIG / "search.example.json", CONFIG / "search.json")
+    copy_if_missing(CONFIG / "image.example.json", CONFIG / "image.json")
     copy_if_missing(CONFIG / "file-tasks.example.json", CONFIG / "file-tasks.json")
     hardware = detect_hardware()
     catalog = load_profiles(CONFIG / "hardware-profiles.json")
@@ -112,6 +113,11 @@ def command_service(name: str) -> int:
     if name == "whisper":
         script = ROOT / "whisper" / "transcribe.py"
         return subprocess.call([sys.executable, str(script)])
+    if name == "dashboard":
+        from personal_env.dashboard import main as run_dashboard
+
+        run_dashboard()
+        return 0
     if name == "discord-init":
         from personal_env.discord_setup import ensure_channels
 
@@ -135,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     files.add_argument("action", choices=["init", "sort", "catalog"])
     files.add_argument("--apply", action="store_true")
     service = sub.add_parser("service")
-    service.add_argument("name", choices=["discord", "pc", "desktop", "whisper", "discord-init"])
+    service.add_argument("name", choices=["discord", "pc", "desktop", "whisper", "discord-init", "dashboard"])
     args = parser.parse_args(argv)
     if args.command == "explain":
         return command_explain()

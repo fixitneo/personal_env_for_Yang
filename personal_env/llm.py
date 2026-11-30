@@ -16,6 +16,18 @@ class LLMError(RuntimeError):
     pass
 
 
+def vision_payload(model: str, prompt: str, image_b64: str, *, temperature: float = 0.2) -> dict:
+    """Ollama multimodal body. image_b64 is raw base64, without a data: prefix."""
+    return {
+        "model": model,
+        "stream": False,
+        "messages": [
+            {"role": "user", "content": prompt, "images": [image_b64]},
+        ],
+        "options": {"temperature": temperature},
+    }
+
+
 async def chat(model: str, system: str, user: str, *, temperature: float = 0.2, timeout: float = 180) -> str:
     payload = {
         "model": model,

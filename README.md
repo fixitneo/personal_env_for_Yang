@@ -1,6 +1,8 @@
 # Personal Environment
 
-Windows PC에 로컬 모델, Discord 출력, 근거 검색, OpenClaw, 파일 정리, Whisper 전사를 설치하는 저장소입니다.
+Windows PC에 로컬 모델, Discord 출력, 근거 검색, OpenClaw, 파일 정리, Whisper 전사, 이미지 인식·생성을 설치하는 저장소입니다.
+
+종합 설명서는 [`docs/MANUAL.md`](docs/MANUAL.md)입니다.
 
 처음 실행은 기능을 설치하기 전에 파이프라인 시나리오와 확장 범위를 출력합니다. 그 다음 이 PC의 메모리, GPU, 디스크를 확인하고 모델과 기능을 구성합니다.
 
@@ -50,12 +52,15 @@ PC 토큰과 데스크톱 토큰은 설치 때 생성됩니다. Ollama 모델, W
 python -m personal_env status
 ```
 
+설정 대시보드는 http://127.0.0.1:8787 입니다. 저장은 디스크에 기록하고, 저장하고 적용은 다음 요청부터 그 값을 사용합니다.
+
 미디어 파일은 `C:\Whisper\input` 또는 `%USERPROFILE%\Whisper\input`에 넣습니다. 결과는 `output`의 SRT와 TXT입니다.
 
 ## 문서
 
 | 문서 | 내용 |
 | --- | --- |
+| `docs/MANUAL.md` | 설치, 대시보드, 이미지, 운영 전체 |
 | `docs/SCENARIOS.md` | 입력부터 출력까지의 시나리오 |
 | `docs/EXPANSION.md` | 기본 설치 이후 확장 |
 | `docs/NEXT_STEP.md` | 자원 확인과 프로필 구성 |

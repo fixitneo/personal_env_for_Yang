@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Environment</title>
+  <style>
+    :root { color-scheme: light dark; --line: #8884; --accent: #0b6b4f; }
+    body { margin: 0; font: 15px/1.45 "Segoe UI", sans-serif; }
+    header, main { max-width: 980px; margin: 0 auto; padding: 16px; }
+    header { display: flex; justify-content: space-between; gap: 12px; align-items: end; border-bottom: 1px solid var(--line); }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 16px; margin: 22px 0 8px; }
+    p { margin: 6px 0; }
+    section { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-top: 12px; }
+    label { display: block; margin: 8px 0 4px; font-size: 13px; }
+    input, textarea, select { width: 100%; box-sizing: border-box; padding: 6px 8px; }
+    textarea { min-height: 88px; font-family: Consolas, monospace; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
+    .bar { position: sticky; bottom: 0; background: Canvas; border-top: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 8px; justify-content: flex-end; }
+    button { padding: 8px 12px; }
+    button.primary { background: var(--accent); color: white; border: 0; }
+    #status { white-space: pre-wrap; }
+    .muted { opacity: .8; font-size: 13px; }
+    @media (max-width: 720px) { .row, .checks { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>환경 설정</h1>
+      <p class="muted" id="hardware">자원을 확인하는 중</p>
+    </div>
+    <label>대시보드 토큰
+      <input id="token" type="password" placeholder="DASHBOARD_TOKEN 이 있을 때만">
+    </label>
+  </header>
+  <main>
+    <section>
+      <h2>프로필</h2>
+      <div class="row">
+        <div>
+          <label>프로필</label>
+          <select id="profile">
+            <option>workstation</option>
+            <option>balanced</option>
+            <option>compact</option>
+            <option>light</option>
+          </select>
+        </div>
+        <div>
+          <label>표시 이름</label>
+          <input id="label">
+        </div>
+      </div>
+      <p class="muted" id="reason"></p>
+      <button type="button" id="loadProfile">이 프로필 기본값 불러오기</button>
+    </section>
+    <section>
+      <h2>모델</h2>
+      <div class="row" id="models"></div>
+      <p class="muted">명령용 32B, Whisper large-v3, 이미지 생성은 16GB GPU에서 동시에 올리지 않습니다. 작업을 바꾸기 전에 `ollama stop`으로 큰 모델을 내립니다.</p>
+    </section>
+    <section>
+      <h2>기능</h2>
+      <div class="checks" id="features"></div>
+    </section>
+    <section>
+      <h2>이미지</h2>
+      <label>인식 순서 (쉼표)</label>
+      <input id="describe_order" placeholder="ollama, gemini, openrouter">
+      <label>생성 순서 (쉼표)</label>
+      <input id="generate_order" placeholder="comfyui, gemini">
+      <div class="row">
+        <div><label>Ollama 비전 모델</label><input id="ollama_vision_model"></div>
+        <div><label>워크플로</label>
+          <select id="workflow"><option>checkpoint</option><option>flux</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label>ComfyUI 주소</label><input id="comfyui_url"></div>
+        <div><label>체크포인트 파일</label><input id="checkpoint" placeholder="v1-5-pruned-emaonly.safetensors"></div>
+      </div>
+      <div class="row">
+        <div><label>너비</label><input id="width" type="number"></div>
+        <div><label>높이</label><input id="height" type="number"></div>
+      </div>
+      <div class="row">
+        <div><label>steps</label><input id="steps" type="number"></div>
+        <div><label>cfg</label><input id="cfg" type="number" step="0.1"></div>
+      </div>
+      <label>Gemini 이미지 모델</label>
+      <input id="gemini_image_model">
+      <label>저장 폴더</label>
+      <input id="output_dir">
+      <p class="muted">checkpoint는 ComfyUI 모델 목록의 파일 이름입니다. flux는 UNET, DualCLIP, VAE 파일 이름을 사용합니다. 기본 Flux 파일은 설명서에 있습니다.</p>
+    </section>
+    <section>
+      <h2>Whisper</h2>
+      <div class="row">
+        <div><label>모델</label><input id="whisper_model"></div>
+        <div><label>장치</label><input id="whisper_device"></div>
+      </div>
+      <div class="row">
+        <div><label>계산</label><input id="whisper_compute"></div>
+        <div><label>언어</label><input id="whisper_language"></div>
+      </div>
+    </section>
+    <section>
+      <h2>검색</h2>
+      <label>기본 모드</label>
+      <select id="search_mode"><option>speed</option><option>balanced</option><option>quality</option></select>
+      <label>언어</label>
+      <input id="search_language">
+    </section>
+    <section>
+      <h2>Discord 채널</h2>
+      <div class="row" id="channels"></div>
+    </section>
+    <section>
+      <h2>파일 루트</h2>
+      <label>PERSONAL_ENV 루트</label>
+      <input id="file_root">
+    </section>
+    <section>
+      <h2>연결 값</h2>
+      <p class="muted">비밀 값은 비어 있으면 기존 값을 유지합니다. 새 값을 입력하면 바뀝니다.</p>
+      <div id="env"></div>
+    </section>
+    <section>
+      <h2>상태</h2>
+      <p id="status">아직 저장하지 않았습니다.</p>
+    </section>
+  </main>
+  <div class="bar">
+    <button type="button" id="reload">다시 읽기</button>
+    <button type="button" id="save">저장</button>
+    <button type="button" class="primary" id="apply">저장하고 적용</button>
+  </div>
+  <script>
+    const MODEL_ROLES = ["classify","chat","command","code","search","review","file","embed","openclaw","vision"];
+    const FEATURES = ["discord","search","vane","searxng","openclaw","pc_agent","pc_exec","desktop_api","desktop_power","desktop_shutdown","file_tasks","image","image_generate","memory","reviewer","whisper"];
+    const CHANNELS = ["general","command","workspace","search","logs","notify","openclaw_notice"];
+    let bundle = null;
+
+    function headers() {
+      const token = document.getElementById("token").value.trim();
+      return token ? {"X-Dashboard-Token": token, "Content-Type": "application/json"} : {"Content-Type": "application/json"};
+    }
+    function val(id) { return document.getElementById(id).value; }
+    function setv(id, value) { const el = document.getElementById(id); if (el) el.value = value ?? ""; }
+
+    function draw() {
+      const active = bundle.files.active || {};
+      const image = bundle.files.image || {};
+      const search = bundle.files.search || {};
+      const whisper = active.whisper || {};
+      const channels = bundle.files.channels || {};
+      const files = bundle.files.file_tasks || {};
+      setv("profile", active.profile || "workstation");
+      setv("label", active.label || "");
+      document.getElementById("reason").textContent = active.reason || "";
+      const models = document.getElementById("models");
+      models.innerHTML = "";
+      MODEL_ROLES.forEach((role) => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `<label>${role}</label><input data-model="${role}" value="${(active.models || {})[role] || ""}">`;
+        models.appendChild(wrap);
+      });
+      const features = document.getElementById("features");
+      features.innerHTML = "";
+      FEATURES.forEach((name) => {
+        const on = !!((active.features || {})[name]);
+        const id = "feat-" + name;
+        features.insertAdjacentHTML("beforeend", `<label><input type="checkbox" id="${id}" ${on ? "checked" : ""}> ${name}</label>`);
+      });
+      setv("describe_order", (image.describe_order || []).join(", "));
+      setv("generate_order", (image.generate_order || []).join(", "));
+      setv("ollama_vision_model", image.ollama_vision_model || "");
+      setv("workflow", image.workflow || "checkpoint");
+      setv("comfyui_url", image.comfyui_url || "");
+      setv("checkpoint", image.checkpoint || "");
+      setv("width", image.width || 1024);
+      setv("height", image.height || 1024);
+      setv("steps", image.steps || 4);
+      setv("cfg", image.cfg || 1);
+      setv("gemini_image_model", image.gemini_image_model || "");
+      setv("output_dir", image.output_dir || "");
+      setv("whisper_model", whisper.model || "");
+      setv("whisper_device", whisper.device || "");
+      setv("whisper_compute", whisper.compute_type || "");
+      setv("whisper_language", whisper.language || "");
+      setv("search_mode", search.default_mode || "balanced");
+      setv("search_language", search.language || "ko-KR");
+      const channelBox = document.getElementById("channels");
+      channelBox.innerHTML = "";
+      CHANNELS.forEach((name) => {
+        const wrap = document.createElement("div");
+        wrap.innerHTML = `<label>${name}</label><input data-channel="${name}" value="${channels[name] || ""}">`;
+        channelBox.appendChild(wrap);
+      });
+      setv("file_root", files.root || "");
+      const envBox = document.getElementById("env");
+      envBox.innerHTML = "";
+      Object.keys(bundle.env || {}).sort().forEach((key) => {
+        const meta = bundle.env[key];
+        const hint = meta.secret && meta.set ? "저장됨" : "";
+        envBox.insertAdjacentHTML("beforeend", `<label>${key} <span class="muted">${hint}</span></label><input data-env="${key}" data-secret="${meta.secret ? "1" : "0"}" value="${meta.secret ? "" : (meta.value || "")}" ${meta.secret ? "type=\"password\"" : ""}>`);
+      });
+    }
+
+    function collect() {
+      const active = Object.assign({}, bundle.files.active || {});
+      active.profile = val("profile");
+      active.label = val("label");
+      active.models = Object.assign({}, active.models || {});
+      document.querySelectorAll("[data-model]").forEach((el) => { active.models[el.dataset.model] = el.value.trim(); });
+      active.features = Object.assign({}, active.features || {});
+      FEATURES.forEach((name) => { active.features[name] = document.getElementById("feat-" + name).checked; });
+      active.whisper = Object.assign({}, active.whisper || {}, {
+        model: val("whisper_model").trim(),
+        device: val("whisper_device").trim(),
+        compute_type: val("whisper_compute").trim(),
+        language: val("whisper_language").trim()
+      });
+      const image = Object.assign({}, bundle.files.image || {});
+      const split = (text) => text.split(",").map((item) => item.trim()).filter(Boolean);
+      image.describe_order = split(val("describe_order"));
+      image.generate_order = split(val("generate_order"));
+      image.ollama_vision_model = val("ollama_vision_model").trim();
+      image.workflow = val("workflow");
+      image.comfyui_url = val("comfyui_url").trim();
+      image.checkpoint = val("checkpoint").trim();
+      image.width = Number(val("width"));
+      image.height = Number(val("height"));
+      image.steps = Number(val("steps"));
+      image.cfg = Number(val("cfg"));
+      image.gemini_image_model = val("gemini_image_model").trim();
+      image.output_dir = val("output_dir").trim();
+      active.models.vision = image.ollama_vision_model || active.models.vision || "";
+      const search = Object.assign({}, bundle.files.search || {});
+      search.default_mode = val("search_mode");
+      search.language = val("search_language").trim();
+      const channels = Object.assign({}, bundle.files.channels || {});
+      document.querySelectorAll("[data-channel]").forEach((el) => { channels[el.dataset.channel] = el.value.trim(); });
+      const fileTasks = Object.assign({}, bundle.files.file_tasks || {});
+      fileTasks.root = val("file_root").trim();
+      const env = {};
+      document.querySelectorAll("[data-env]").forEach((el) => {
+        env[el.dataset.env] = {secret: el.dataset.secret === "1", value: el.value};
+      });
+      bundle.files.active = active;
+      bundle.files.image = image;
+      bundle.files.search = search;
+      bundle.files.channels = channels;
+      bundle.files.file_tasks = fileTasks;
+      bundle.env = env;
+      return bundle;
+    }
+
+    async function load() {
+      const response = await fetch("/api/settings", {headers: headers()});
+      if (!response.ok) { document.getElementById("status").textContent = "설정을 읽지 못했습니다. 토큰을 확인하세요."; return; }
+      bundle = await response.json();
+      draw();
+      document.getElementById("status").textContent = "디스크의 설정을 읽었습니다.";
+    }
+
+    async function save(apply) {
+      const payload = collect();
+      const response = await fetch("/api/settings?apply=" + (apply ? "1" : "0"), {method: "POST", headers: headers(), body: JSON.stringify(payload)});
+      const body = await response.json();
+      document.getElementById("status").textContent = response.ok
+        ? (apply ? "저장하고 적용했습니다.\n" : "저장했습니다.\n") + (body.written || []).join("\n")
+        : "저장 실패";
+    }
+
+    document.getElementById("reload").onclick = load;
+    document.getElementById("save").onclick = () => save(false);
+    document.getElementById("apply").onclick = () => save(true);
+    document.getElementById("loadProfile").onclick = async () => {
+      const response = await fetch("/api/profile-defaults", {method: "POST", headers: headers(), body: JSON.stringify({profile: val("profile")})});
+      if (!response.ok) { document.getElementById("status").textContent = "프로필을 찾지 못했습니다."; return; }
+      bundle = await response.json();
+      draw();
+      document.getElementById("status").textContent = "프로필 기본값을 화면에 올렸습니다. 저장하고 적용을 눌러야 디스크에 반영됩니다.";
+    };
+    fetch("/api/hardware", {headers: headers()}).then((response) => response.json()).then((info) => {
+      document.getElementById("hardware").textContent = `메모리 ${info.ram_gb} GB · GPU ${info.gpu_name || "없음"} ${info.vram_gb || 0} GB · 디스크 여유 ${info.disk_free_gb} GB`;
+    }).catch(() => {});
+    load();
+  </script>
+</body>
+</html>

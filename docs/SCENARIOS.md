@@ -41,7 +41,9 @@ Discord 일반 채널의 메시지 → 허용 사용자 확인 → 분류 모델
 
 ## 7. 이미지
 
-첨부가 이미지이고 이미지 기능이 켜져 있으면 Gemini, 그다음 OpenRouter 순서로 설명합니다. 키가 없으면 실패 이유를 반환합니다. 로컬 비전 모델은 `models.vision`에 이름이 있을 때만 사용합니다.
+첨부 이미지는 `describe_order` 순서대로 설명합니다. 기본 순서는 로컬 비전, Gemini, OpenRouter입니다. 로컬 요청에는 이미지 바이트가 포함됩니다. 워크스테이션의 비전 모델은 `qwen2.5vl:7b`입니다.
+
+`!image 설명`은 `generate_order` 순서대로 이미지를 만듭니다. 기본은 ComfyUI, 이어서 Gemini입니다. 결과 PNG는 Vault 이미지 폴더에 저장되고 Discord에 첨부됩니다.
 
 ## 8. 음성 전사
 

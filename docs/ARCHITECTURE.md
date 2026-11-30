@@ -19,6 +19,7 @@ PC: OpenClaw 게이트웨이, 승인된 로컬 기능은 :8765
 
 | 명령 | 역할 |
 | --- | --- |
+| `python -m personal_env service dashboard` | 설정 대시보드 `127.0.0.1:8787` |
 | `python -m personal_env service discord` | Discord 출력 |
 | `python -m personal_env service pc` | PC 기능 API |
 | `python -m personal_env service desktop` | 데스크톱 API |

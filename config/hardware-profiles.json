@@ -4,7 +4,7 @@
     "workstation": {
       "label": "워크스테이션",
       "summary": "16GB 이상 GPU와 48GB 이상 메모리. 명령은 32B, 코드는 Phi-4, 에이전트 문맥은 8B.",
-      "requires": {"nvidia": true, "vram_gb": 16, "ram_gb": 48, "disk_free_gb": 40},
+      "requires": {"nvidia": true, "vram_gb": 16, "ram_gb": 48, "disk_free_gb": 48},
       "models": {
         "classify": "llama3.1:8b",
         "chat": "llama3.1:8b",
@@ -15,9 +15,9 @@
         "file": "llama3.1:8b",
         "embed": "nomic-embed-text:latest",
         "openclaw": "llama3.1:8b",
-        "vision": ""
+        "vision": "qwen2.5vl:7b"
       },
-      "pull": ["qwen2.5:32b", "phi4:latest", "llama3.1:8b", "nomic-embed-text:latest"],
+      "pull": ["qwen2.5:32b", "phi4:latest", "llama3.1:8b", "nomic-embed-text:latest", "qwen2.5vl:7b"],
       "features": {
         "discord": true,
         "search": true,
@@ -31,6 +31,7 @@
         "desktop_shutdown": false,
         "file_tasks": true,
         "image": true,
+        "image_generate": true,
         "memory": true,
         "reviewer": true,
         "whisper": true
@@ -47,7 +48,7 @@
     "balanced": {
       "label": "균형",
       "summary": "32GB 이상 메모리 또는 8GB 이상 GPU. 명령은 14B, 코드는 7B coder, 에이전트 문맥은 8B.",
-      "requires": {"nvidia": false, "vram_gb": 0, "ram_gb": 32, "disk_free_gb": 22},
+      "requires": {"nvidia": false, "vram_gb": 0, "ram_gb": 32, "disk_free_gb": 30},
       "models": {
         "classify": "llama3.1:8b",
         "chat": "llama3.1:8b",
@@ -58,9 +59,9 @@
         "file": "llama3.1:8b",
         "embed": "nomic-embed-text:latest",
         "openclaw": "llama3.1:8b",
-        "vision": ""
+        "vision": "qwen2.5vl:7b"
       },
-      "pull": ["qwen2.5:14b", "qwen2.5-coder:7b", "llama3.1:8b", "nomic-embed-text:latest"],
+      "pull": ["qwen2.5:14b", "qwen2.5-coder:7b", "llama3.1:8b", "nomic-embed-text:latest", "qwen2.5vl:7b"],
       "features": {
         "discord": true,
         "search": true,
@@ -74,6 +75,7 @@
         "desktop_shutdown": false,
         "file_tasks": true,
         "image": true,
+        "image_generate": true,
         "memory": true,
         "reviewer": false,
         "whisper": true
@@ -90,7 +92,7 @@
     "compact": {
       "label": "소형",
       "summary": "16GB 메모리. 대화, 검색, OpenClaw는 8B 하나를 공유하고 보조 모델은 7B.",
-      "requires": {"nvidia": false, "vram_gb": 0, "ram_gb": 16, "disk_free_gb": 14},
+      "requires": {"nvidia": false, "vram_gb": 0, "ram_gb": 16, "disk_free_gb": 18},
       "models": {
         "classify": "qwen2.5:7b",
         "chat": "llama3.1:8b",
@@ -101,9 +103,9 @@
         "file": "qwen2.5:7b",
         "embed": "nomic-embed-text:latest",
         "openclaw": "llama3.1:8b",
-        "vision": ""
+        "vision": "qwen2.5vl:3b"
       },
-      "pull": ["llama3.1:8b", "qwen2.5:7b", "nomic-embed-text:latest"],
+      "pull": ["llama3.1:8b", "qwen2.5:7b", "nomic-embed-text:latest", "qwen2.5vl:3b"],
       "features": {
         "discord": true,
         "search": true,
@@ -116,7 +118,8 @@
         "desktop_power": false,
         "desktop_shutdown": false,
         "file_tasks": true,
-        "image": false,
+        "image": true,
+        "image_generate": false,
         "memory": true,
         "reviewer": false,
         "whisper": true
@@ -133,7 +136,7 @@
     "light": {
       "label": "경량",
       "summary": "8GB 전후 메모리. 3B 모델 하나로 대화, 분류, 파일 정리, OpenClaw 문맥을 처리.",
-      "requires": {"nvidia": false, "vram_gb": 0, "ram_gb": 8, "disk_free_gb": 5},
+      "requires": {"nvidia": false, "vram_gb": 0, "ram_gb": 8, "disk_free_gb": 8},
       "models": {
         "classify": "llama3.2:3b",
         "chat": "llama3.2:3b",
@@ -144,9 +147,9 @@
         "file": "llama3.2:3b",
         "embed": "nomic-embed-text:latest",
         "openclaw": "llama3.2:3b",
-        "vision": ""
+        "vision": "moondream"
       },
-      "pull": ["llama3.2:3b", "nomic-embed-text:latest"],
+      "pull": ["llama3.2:3b", "nomic-embed-text:latest", "moondream"],
       "features": {
         "discord": true,
         "search": true,
@@ -159,7 +162,8 @@
         "desktop_power": false,
         "desktop_shutdown": false,
         "file_tasks": true,
-        "image": false,
+        "image": true,
+        "image_generate": false,
         "memory": true,
         "reviewer": false,
         "whisper": true

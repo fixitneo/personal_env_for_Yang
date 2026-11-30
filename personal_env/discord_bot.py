@@ -20,7 +20,7 @@ from personal_env.config import (
     prompts,
 )
 from personal_env.file_tasks import render_sort_report, sort_inbox
-from personal_env.image_router import describe_image
+from personal_env.image_router import describe_image, generate_image
 from personal_env.llm import LLMError, chat, parse_json_object
 from personal_env.memory import format_history, remember
 from personal_env.pc_agent import run_capability
@@ -109,6 +109,16 @@ def create_bot() -> commands.Bot:
             f"search `{model('search')}` openclaw `{model('openclaw')}`\n"
             f"whisper `{whisper.get('model')}` {whisper.get('device')} {whisper.get('compute_type')}"
         )
+
+    @bot.command(name="image")
+    async def image_command(ctx, *, prompt: str):
+        if not allowed(ctx.author.id):
+            return
+        result = await generate_image(prompt)
+        if not result.get("success"):
+            await ctx.send(str(result.get("error"))[:1800])
+            return
+        await ctx.send(f"생성 출처: {result.get('source')}", file=discord.File(result["path"]))
 
     @bot.command(name="search")
     async def search_command(ctx, *, query: str):
