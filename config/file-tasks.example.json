@@ -1,0 +1,26 @@
+{
+  "root": "%USERPROFILE%\\PersonalEnv",
+  "exclude_dirs": [".git", "node_modules", "venv", ".venv", "__pycache__", "backups"],
+  "folders": [
+    "00_Inbox",
+    "01_Work/documents",
+    "01_Work/code",
+    "02_Vault/images",
+    "02_Vault/media",
+    "02_Vault/notes",
+    "03_Archive",
+    "90_Installers",
+    "reports"
+  ],
+  "rules": [
+    {"extensions": [".md", ".mdx", ".txt", ".pdf", ".docx", ".doc", ".hwp", ".rtf"], "dest": "01_Work/documents"},
+    {"extensions": [".py", ".js", ".ts", ".tsx", ".json", ".yaml", ".yml", ".ps1", ".bat"], "dest": "01_Work/code"},
+    {"extensions": [".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"], "dest": "02_Vault/images"},
+    {"extensions": [".mp4", ".mkv", ".mov", ".mp3", ".wav", ".flac"], "dest": "02_Vault/media"},
+    {"extensions": [".zip", ".7z", ".rar", ".exe", ".msi", ".iso"], "dest": "90_Installers"}
+  ],
+  "catalog_extensions": [".md", ".mdx", ".txt"],
+  "extra_catalog_roots": [],
+  "use_model_for_unknown": true,
+  "dry_run_default": true
+}

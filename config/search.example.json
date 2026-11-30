@@ -1,0 +1,10 @@
+{
+  "backend": "auto",
+  "language": "ko-KR",
+  "default_mode": "balanced",
+  "modes": {
+    "speed": {"results": 3, "model_role": "chat"},
+    "balanced": {"results": 5, "model_role": "search"},
+    "quality": {"results": 8, "model_role": "command"}
+  }
+}

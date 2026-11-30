@@ -1,0 +1,15 @@
+{
+  "launch_command": "ollama launch openclaw --model REPLACE_MODEL --yes",
+  "minimum_context_tokens": 64000,
+  "primary_role": "openclaw",
+  "channel_setup": "openclaw configure --section channels",
+  "web_setup": "openclaw configure --section web",
+  "stop": "openclaw gateway stop",
+  "gateway_port": 18789,
+  "policy": {
+    "homeagent_discord_uses_raw_shell": false,
+    "preferred_pc_path": "openclaw",
+    "local_capabilities_require_approval": true,
+    "web_search_note": "Ollama 웹 검색은 ollama signin 이후 openclaw configure --section web 으로 켭니다."
+  }
+}
